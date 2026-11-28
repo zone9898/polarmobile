@@ -16,7 +16,13 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - uses: android-actions/setup-android@v3
+      # GitHub's Linux machines already include the Android SDK, so it is not installed again here.
+      # This only makes sure the SDK licences are accepted so Gradle can download any missing pieces.
+      - name: Accept Android SDK licences
+        run: |
+          SDKM=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | head -n 1)
+          echo "Using $SDKM"
+          yes | "$SDKM" --licenses > /dev/null || true
 
       - uses: gradle/actions/setup-gradle@v4
         with:
