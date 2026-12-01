@@ -6,3 +6,5 @@ local.properties
 .DS_Store
 *.jks
 *.keystore
+# The shared debug key is kept on purpose so that new builds can update the app on your phone.
+!app/debug.keystore
